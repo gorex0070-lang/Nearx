@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-nearchat-5df90d19-4b6c-4128-a6c4-276211449c5a</string>
+    <string name="recaptcha_site_key" translatable="false">6Ld1p00uAAAAALLLAVdZcpj1zy3XWFiLlMYCGFRZ</string>
+</resources>

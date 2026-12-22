@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix NearChat",
+  "description": "Location-based real-time chat app for discovering nearby rooms and messaging people within a chosen radius.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

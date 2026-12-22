@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account record owned exclusively by the authenticated user. Contains settings and email PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name (2..40 chars)." },
+        "avatarEmoji": { "type": "string", "description": "Selected avatar emoji symbol." },
+        "avatarColorHex": { "type": "string", "description": "Hex color for avatar badge." },
+        "avatarDataUrl": { "type": "string", "description": "Optional compressed avatar JPEG data URI." },
+        "bio": { "type": "string", "description": "Optional short bio (<= 160 chars)." },
+        "email": { "type": "string", "description": "Optional private account email." },
+        "geohash4": { "type": "string", "description": "Approximate ~39km geohash prefix." },
+        "geohash5": { "type": "string", "description": "Approximate ~4.9km geohash prefix." },
+        "geohash6": { "type": "string", "description": "Approximate ~1.2km geohash prefix." },
+        "areaLabel": { "type": "string", "description": "Human-friendly approximate neighborhood or zone label." },
+        "selectedRadiusKm": { "type": "integer", "description": "Active radius preference (1, 5, 25, or 50)." },
+        "ghostMode": { "type": "boolean", "description": "Hide user from nearby discovery lists when true." },
+        "profanityFilterEnabled": { "type": "boolean", "description": "Client profanity masking toggle." },
+        "notificationsEnabled": { "type": "boolean", "description": "Local notification alert toggle." },
+        "onboardingComplete": { "type": "boolean", "description": "Whether initial profile setup finished." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "PresenceProfile": {
+      "title": "PresenceProfile",
+      "description": "Public discoverable presence record with NO PII (no email/phone) and rounded geohash only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "avatarEmoji": { "type": "string", "description": "Avatar emoji symbol." },
+        "avatarColorHex": { "type": "string", "description": "Avatar color hex." },
+        "avatarDataUrl": { "type": "string", "description": "Optional compressed avatar image data URI." },
+        "bio": { "type": "string", "description": "Optional short bio." },
+        "geohash4": { "type": "string", "description": "Coarse 4-char geohash (~39km)." },
+        "geohash5": { "type": "string", "description": "Medium 5-char geohash (~4.9km)." },
+        "geohash6": { "type": "string", "description": "Neighborhood 6-char geohash (~1.2km)." },
+        "approxLat": { "type": "number", "description": "Center latitude of rounded geohash cell (never exact GPS)." },
+        "approxLng": { "type": "number", "description": "Center longitude of rounded geohash cell (never exact GPS)." },
+        "areaLabel": { "type": "string", "description": "Approximate zone label." },
+        "visible": { "type": "boolean", "description": "False when Ghost Mode is enabled." },
+        "lastSeenAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last heartbeat." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["userId", "displayName", "geohash4", "geohash5", "visible", "createdAt", "lastSeenAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Record of a user blocked by the owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "blockedUserId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarEmoji": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "blockedUserId", "displayName", "createdAt"]
+    },
+    "MutedUser": {
+      "title": "MutedUser",
+      "description": "Record of a user muted by the owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "mutedUserId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "mutedUserId", "displayName", "createdAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "Safety report submitted against a user or message.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedUserId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "roomId": { "type": "string" },
+        "messageId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedUserId", "reason", "createdAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Public radius-based neighborhood chat room indexed by geohash prefix.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "topic": { "type": "string" },
+        "geohash4": { "type": "string" },
+        "geohash5": { "type": "string" },
+        "geohash6": { "type": "string" },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "radiusKm": { "type": "integer" },
+        "areaLabel": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "memberCount": { "type": "integer" },
+        "autoGenerated": { "type": "boolean" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSender": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "typingUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "geohash4", "radiusKm", "creatorId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Public room message with text, optional image data URI, reply reference, reactions, and status.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderAvatarEmoji": { "type": "string" },
+        "senderAvatarColorHex": { "type": "string" },
+        "text": { "type": "string" },
+        "imageDataUrl": { "type": "string" },
+        "replyToMessageId": { "type": "string" },
+        "replyToSenderName": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "reactions": { "type": "object" },
+        "status": { "type": "string", "enum": ["SENT", "DELIVERED", "READ"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "status", "createdAt", "updatedAt"]
+    },
+    "PrivateChat": {
+      "title": "PrivateChat",
+      "description": "1-to-1 private conversation requiring explicit recipient acceptance.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "requesterId": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED"] },
+        "participantNames": { "type": "object" },
+        "participantEmojis": { "type": "object" },
+        "participantColors": { "type": "object" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "typingUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "requesterId", "recipientId", "status", "createdAt", "updatedAt"]
+    },
+    "PrivateMessage": {
+      "title": "PrivateMessage",
+      "description": "1-to-1 private message with denormalized memberUids for flat rule evaluation.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "imageDataUrl": { "type": "string" },
+        "replyToMessageId": { "type": "string" },
+        "replyToSenderName": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "reactions": { "type": "object" },
+        "status": { "type": "string", "enum": ["SENT", "DELIVERED", "READ"] },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "memberUids", "senderId", "senderName", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile and preferences."
+    },
+    "/users/{userId}/blocked/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Users blocked by owner."
+    },
+    "/users/{userId}/muted/{mutedUid}": {
+      "schema": { "$ref": "#/entities/MutedUser" },
+      "description": "Users muted by owner."
+    },
+    "/presence/{userId}": {
+      "schema": { "$ref": "#/entities/PresenceProfile" },
+      "description": "Public discoverable presence with rounded geohash only (no PII)."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "User safety reports."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Public area chat rooms grouped by geohash prefix and radius."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a public nearby room."
+    },
+    "/private_chats/{chatId}": {
+      "schema": { "$ref": "#/entities/PrivateChat" },
+      "description": "1-to-1 private chat metadata and consent status."
+    },
+    "/private_chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/PrivateMessage" },
+      "description": "Messages inside a 1-to-1 private chat."
+    }
+  }
+}
